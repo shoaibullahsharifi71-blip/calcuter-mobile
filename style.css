@@ -1,0 +1,208 @@
+/* استایل کلی برای همه عناصر */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* استایل بدنه صفحه برای موبایل */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: transparent;
+}
+
+/* استایل کانتینر ماشین حساب برای موبایل */
+.calculator {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    width: 95vw;
+    max-width: 400px;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+/* استایل کانتینر ماشین حساب در حالت دارک مود */
+.calculator.dark-mode {
+    background: #16213e;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* استایل دکمه تغییر تم برای موبایل */
+.theme-toggle {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    background: #6c5ce7;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(108, 92, 231, 0.3);
+    z-index: 10;
+}
+
+.theme-toggle:hover {
+    background: #5b4cdb;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+/* استایل نمایشگر فرمول برای موبایل */
+.expression {
+    background: transparent;
+    color: #888;
+    font-size: 20px;
+    padding: 5px 15px;
+    text-align: right;
+    border-radius: 15px;
+    margin-bottom: 5px;
+    margin-top: 35px;
+    min-height: 30px;
+    overflow: hidden;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+/* استایل نمایشگر فرمول در حالت دارک مود */
+.calculator.dark-mode .expression {
+    color: #aaa;
+}
+
+/* استایل نمایشگر برای موبایل */
+.display {
+    background: #f5f5f5;
+    color: #333;
+    font-size: 42px;
+    padding: 18px;
+    text-align: right;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    min-height: 70px;
+    overflow: hidden;
+    font-weight: 300;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* استایل نمایشگر در حالت دارک مود */
+.calculator.dark-mode .display {
+    background: #0f3460;
+    color: #fff;
+}
+
+/* استایل کانتینر دکمه‌ها برای موبایل */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    grid-auto-rows: minmax(0, auto);
+}
+
+/* استایل دکمه‌ها برای موبایل */
+button:not(.theme-toggle) {
+    padding: 18px;
+    font-size: 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #e8e4f0;
+    color: #333;
+    font-weight: 500;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* استایل دکمه‌ها در حالت دارک مود */
+.calculator.dark-mode button:not(.theme-toggle) {
+    background: #0f3460;
+    color: #fff;
+}
+
+/* استایل دکمه‌ها در حالت هاور */
+button:not(.theme-toggle):hover {
+    background: #d8d4e8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* استایل دکمه‌ها در حالت هاور (دارک مود) */
+.calculator.dark-mode button:not(.theme-toggle):hover {
+    background: #1a4b8c;
+}
+
+/* استایل دکمه‌ها در حالت کلیک */
+button:not(.theme-toggle):active {
+    transform: translateY(0);
+}
+
+/* استایل دکمه‌های عملیات */
+.operator {
+    background: #6c5ce7 !important;
+    color: #fff !important;
+}
+
+/* استایل دکمه‌های عملیات در حالت هاور */
+.operator:hover {
+    background: #5b4cdb !important;
+}
+
+/* استایل دکمه مساوی */
+.equals {
+    background: #4a2c8a !important;
+    color: #fff !important;
+}
+
+/* استایل دکمه مساوی در حالت هاور */
+.equals:hover {
+    background: #3a1c6a !important;
+}
+
+/* استایل دکمه پاک کردن */
+.clear {
+    background: #e056fd !important;
+    color: #fff !important;
+}
+
+/* استایل دکمه پاک کردن در حالت هاور */
+.clear:hover {
+    background: #d046ed !important;
+}
+
+/* استایل دکمه صفر */
+.zero {
+    grid-column: span 2;
+}
+
+/* استایل دکمه مساوی */
+.equals {
+    grid-column: span 4;
+}
+
+/* استایل دکمه‌های علمی */
+.scientific {
+    background: #b8b0d6 !important;
+    color: #333 !important;
+}
+
+/* استایل دکمه‌های علمی در حالت دارک مود */
+.calculator.dark-mode .scientific {
+    background: #1a4b8c !important;
+    color: #fff !important;
+}
+
+.scientific:hover {
+    background: #a8a0c6 !important;
+}
+
+.calculator.dark-mode .scientific:hover {
+    background: #2a5b9c !important;
+}
